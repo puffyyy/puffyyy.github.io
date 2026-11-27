@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync, existsSync} from 'node:fs';
+import {readFileSync, existsSync, statSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
 const root = new URL('../', import.meta.url);
@@ -8,11 +8,15 @@ const papers = JSON.parse(readFileSync(new URL('publications.json',root),'utf8')
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
 assert.equal(new Set(ids).size,ids.length,'HTML IDs must be unique');
 assert(papers.length > 0, 'Publication data must not be empty');
-assert.equal([...html.matchAll(/<article class="publication"/g)].length, papers.length);
+assert.equal([...html.matchAll(/<article class="paper"/g)].length, papers.length);
 for(const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
   const value=match[1];
   if(value.startsWith('#')) assert(ids.includes(value.slice(1)),`Missing anchor ${value}`);
-  else if(!/^(https?:|mailto:)/.test(value)) assert(existsSync(new URL(`dist/${value}`,root)),`Missing asset ${value}`);
+  else if(!/^(https?:|mailto:)/.test(value)) {
+    const target = new URL(value, new URL('dist/index.html', root));
+    assert(existsSync(target), `Missing asset ${value}`);
+    if(statSync(target).isDirectory()) assert(existsSync(new URL('index.html', target)));
+  }
 }
 const citations=JSON.parse(readFileSync(new URL('dist/citations.json',root),'utf8'));
 for(const p of papers) {
@@ -63,3 +67,5 @@ for (const width of [390, 1280]) {
 
 console.log(`Verified ${papers.length} publications, citation downloads, local assets, unique IDs, and navigation anchors.`);
 console.log('Verified visitor globe domain restrictions, mobile/desktop loading, and error handling.');
+
+await import('./check-homepage.mjs');

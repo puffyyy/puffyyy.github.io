@@ -8,7 +8,7 @@ if (visitorMap && location.origin === visitorMap.dataset.siteOrigin && visitorMa
   script.src = visitorMap.dataset.widgetUrl;
   script.async = true;
   script.addEventListener('error', () => { visitorMap.hidden = true; });
-  // Load on all devices to count visits. CSS hides the globe on mobile.
+  // Load on all devices so mobile visits are counted as well.
   visitorMap.hidden = false;
   visitorMap.querySelector('.visitor-map-content').append(script);
 }
