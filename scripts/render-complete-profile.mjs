@@ -20,6 +20,6 @@ export const completeEducation = `<section class="education-section" id="educati
 
 export function visitorsSection(config) {
   if (!config.scriptUrl) return '';
-  return `<section id="visitors" class="visitor-section" aria-labelledby="visitors-title" data-site-origin="${esc(new URL(config.siteUrl).origin)}" data-widget-url="${esc(config.scriptUrl)}" hidden><div class="section-heading"><div><p class="eyebrow">AROUND THE WORLD</p><h2 id="visitors-title">Visitors<span class="heading-period">.</span></h2></div></div><div class="visitor-map-content"></div></section><script src="visitor-map.js" defer></script>`;
+  return `<section id="visitors" class="visitor-section" aria-label="Visitors" data-site-origin="${esc(new URL(config.siteUrl).origin)}" data-widget-url="${esc(config.scriptUrl)}" hidden><div class="visitor-map-content"></div></section><script src="visitor-map.js" defer></script>`;
 }
 export const citationDialog = `<dialog class="citation-dialog" aria-labelledby="citation-heading"><div class="dialog-heading"><h2 id="citation-heading">Cite this work</h2><button type="button" class="dialog-close" aria-label="Close citation">×</button></div><p class="citation-title"></p><pre class="citation-text" tabindex="0"></pre><div class="dialog-actions"><button type="button" class="copy-citation">Copy BibTeX</button><a class="download-citation" download>Download .bib</a></div><p class="citation-status" role="status" aria-live="polite"></p></dialog>`;
