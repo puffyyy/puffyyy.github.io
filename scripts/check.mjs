@@ -18,6 +18,13 @@ for(const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
   }
 }
 const citations=JSON.parse(readFileSync(new URL('dist/citations.json',root),'utf8'));
+for (const [, srcset] of html.matchAll(/\bsrcset="([^"]+)"/g)) {
+  for (const candidate of srcset.split(',')) {
+    const [src, width] = candidate.trim().split(/\s+/);
+    assert(/^\d+w$/.test(width), `Invalid responsive image width ${width}`);
+    assert(existsSync(new URL(`dist/${src}`, root)), `Missing responsive image ${src}`);
+  }
+}
 for(const p of papers) {
   assert(p.authors.includes('Donglin Yang'),`Missing author in ${p.id}`);
   assert(citations[p.id].bib.includes(`year = {${p.year}}`));

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, rmSync } from 'node:fs';
 import { renderBody } from './scripts/render-homepage.mjs';
 import { createHash } from 'node:crypto';
 
@@ -12,6 +12,7 @@ for (const file of ['styles.css', 'theme.js', 'artwork.js', 'app.js', 'footer.js
 
 mkdirSync(new URL('assets/', root), {recursive: true});
 copyFileSync(new URL('homepage/assets/beihang-emblem.jpg', import.meta.url), new URL('assets/beihang-emblem.jpg', root));
+cpSync(new URL('homepage/assets/papers/', import.meta.url), new URL('assets/papers/', root), {recursive: true});
 
 const assetPath = name => `${name}?v=${createHash('sha256').update(readFileSync(new URL(name, root))).digest('hex').slice(0, 10)}`;
 

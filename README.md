@@ -10,6 +10,8 @@ Visual references: [Piyush’s footer](https://piyushc.com/), [Krishna’s typog
 
 Deployment uses GitHub Pages through `.github/workflows/pages.yml`. Commit generated `dist/` files with source changes.
 
+Paper cards use responsive WebP thumbnails from `homepage/assets/papers/`. After changing a paper image, regenerate them with `python3 scripts/optimize-paper-images.py` (requires Pillow with WebP support), then build. Originals remain in `dist/assets/`; normal builds copy the prepared thumbnails without requiring Python. The first two paper images load eagerly; later cards load lazily.
+
 Education uses a compact expandable list. The Beihang emblem is from the university’s [official emblem page](https://xcb.buaa.edu.cn/info/1032/1631.htm).
 
 The moon/sun button beside the name switches between light and dark modes. The initial theme follows the system, and manual choices are saved locally; theme initialization runs before the stylesheet to avoid a light flash.

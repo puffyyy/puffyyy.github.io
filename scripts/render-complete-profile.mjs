@@ -3,9 +3,16 @@ import { news, awards, education } from '../homepage-content.mjs';
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const external = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 
+function paperImage(image, index) {
+  const variants = image.variants ?? [];
+  const fallback = variants[0];
+  const responsive = variants.length ? ` srcset="${variants.map(v => `assets/${esc(v.src)} ${v.width}w`).join(', ')}" sizes="(max-width: 540px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 72px) / 2), 356px"` : '';
+  return `<img src="assets/${esc(fallback?.src ?? image.src)}"${responsive} alt="${esc(image.alt)}" width="${fallback?.width ?? 470}" height="${fallback?.height ?? 285}" loading="${index < 2 ? 'eager' : 'lazy'}" fetchpriority="${index === 0 ? 'high' : 'auto'}" decoding="async">`;
+}
+
 export function completePapers(papers) {
-  return papers.map(p => `<article class="paper" id="${p.id}">
-    <a class="paper-image" href="${esc(p.project || p.paper)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.title)} — ${p.project ? 'project' : 'paper'}"><img src="assets/${esc(p.image.src)}" alt="${esc(p.image.alt)}" width="470" height="285" loading="lazy" decoding="async"></a>
+  return papers.map((p, index) => `<article class="paper" id="${p.id}">
+    <a class="paper-image" href="${esc(p.project || p.paper)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.title)} — ${p.project ? 'project' : 'paper'}">${paperImage(p.image, index)}</a>
     <div class="paper-copy"><p class="paper-venue">${esc(p.venue)}</p><h3>${external(p.paper, esc(p.title))}</h3>
     <p class="authors">${p.authors.map(name => `${name === 'Donglin Yang' ? `<strong>${name}</strong>` : esc(name)}${p.equalContribution.includes(name) ? '<sup>*</sup>' : ''}`).join(', ')}</p>
     ${p.track ? `<p class="paper-track">${esc(p.track)}</p>` : ''}<p class="paper-desc">${esc(p.summary)}</p>
