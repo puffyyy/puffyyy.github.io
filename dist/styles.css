@@ -128,7 +128,7 @@ footer{padding-inline:22px}}
 .homepage .paper-track{font:10px/1.6 var(--mono);color:var(--accent);margin-top:12px}
 
 .contribution-note{font:10px/1.5 var(--mono);color:var(--muted);text-align:right}
-.awards-section,.visitor-section{border-top:1px solid var(--line);padding:33px 30px}
+.awards-section{border-top:1px solid var(--line);padding:33px 30px}
 .awards-list{list-style:disc;padding:0 0 0 18px;margin:23px 0 0}
 .awards-list li{font-size:14px;line-height:1.85;padding-left:4px}
 .awards-list li+li{margin-top:12px}
@@ -138,8 +138,6 @@ footer{padding-inline:22px}}
 .homepage .education-section h2{font:600 16px/1.4 var(--sans);letter-spacing:0;color:var(--muted)}
 .education-degree{display:block;font:13px/1.6 var(--sans);color:var(--muted);margin-top:3px}
 .education-dates{font:11px/1.8 var(--mono);color:var(--muted);white-space:nowrap;padding-top:1px}
-.visitor-map-content{width:280px;max-width:100%;margin:26px auto 0;min-height:280px}
-.visitor-map-content img,.visitor-map-content canvas,.visitor-map-content iframe{max-width:100%}
 .citation-dialog{width:min(680px,calc(100% - 32px));max-height:85dvh;padding:25px;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--paper);box-shadow:0 24px 80px #14202b28}
 .citation-dialog::backdrop{background:var(--dialog-backdrop);backdrop-filter:blur(3px)}
 .dialog-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}
@@ -151,7 +149,7 @@ footer{padding-inline:22px}}
 .copy-citation{font:inherit;border:1px solid var(--solid-button);border-radius:20px;padding:8px 15px;background:var(--solid-button);color:var(--solid-button-ink);cursor:pointer}
 .download-citation{text-decoration:underline;text-underline-offset:4px}
 .citation-status{font-size:12px;color:var(--accent);min-height:1.7em;margin-top:13px}
-@media(max-width:800px){.awards-section,.visitor-section{padding-inline:22px}}
+@media(max-width:800px){.awards-section{padding-inline:22px}}
 @media(max-width:540px){
 
 .awards-list li{font-size:13px}

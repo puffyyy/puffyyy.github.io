@@ -20,12 +20,6 @@ for (const content of [researchHtml, ...news.map(([, text]) => text), ...awards]
 }
 for (const item of education) for (const value of Object.values(item)) assert(html.includes(value), `Missing education detail: ${value}`);
 for (const detail of ['Prof. Ke Xu', 'Prof. Si Liu', 'lk__01', 'Beijing, China', 'mailto:yangdonglin@buaa.edu.cn', 'https://github.com/puffyyy']) assert(html.includes(detail), `Missing B profile detail: ${detail}`);
-const config = JSON.parse(readFileSync(new URL('visitor-map.json', root), 'utf8'));
-if (config.scriptUrl) {
-  assert(html.includes(`data-widget-url="${escape(config.scriptUrl)}"`));
-  assert(html.includes(`data-site-origin="${new URL(config.siteUrl).origin}"`));
-  assert(html.includes('src="visitor-map.js"'));
-}
 assert(!html.includes('data-filter='), 'Show all publications without category filters');
 assert(!html.includes('data-category='), 'Remove publication category labels');
 assert(!html.includes('Selected research'), 'Remove the research heading');
@@ -42,4 +36,4 @@ for (const [route, target] of [['designs/', '../'], ['designs/b/', '../../']]) {
   const redirect = readFileSync(new URL(`dist/${route}index.html`, root), 'utf8');
   assert(redirect.includes(`http-equiv="refresh" content="0;url=${target}"`));
 }
-console.log(`Verified the homepage retains ${papers.length} complete publications, ${news.length} news items, ${awards.length} awards, full education and profile details, citations and visitor globe configuration.`);
+console.log(`Verified the homepage retains ${papers.length} complete publications, ${news.length} news items, ${awards.length} awards, full education and profile details, and citations.`);

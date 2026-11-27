@@ -1,5 +1,5 @@
 import { researchHtml } from '../homepage-content.mjs';
-import { completePapers, contributionNote, completeNews, awardsSection, completeEducation, visitorsSection, citationDialog } from './render-complete-profile.mjs';
+import { completePapers, contributionNote, completeNews, awardsSection, completeEducation, citationDialog } from './render-complete-profile.mjs';
 const icons = {
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
  moon:'<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>',
@@ -17,11 +17,11 @@ const art = `<figure class="artwork"><canvas role="img" aria-label="An interacti
 const profile = `<div class="profile"><div class="identity"><img class="avatar" src="assets/portrait.webp" alt="Donglin Yang" width="76" height="76"><span class="profile-note">Ph.D. student<br>Beihang University</span></div><div class="profile-heading"><h1>Donglin Yang<span class="name-period">.</span></h1><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" hidden><span class="theme-icon-moon">${icon('moon')}</span><span class="theme-icon-sun">${icon('sun')}</span></button></div><p class="intro">I study embodied intelligence at <a href="https://www.buaa.edu.cn/">Beihang University</a>, advised by <a href="https://rb-bench.github.io/">Prof. Ke Xu</a> and <a href="https://colalab.net/team/">Prof. Si Liu</a>.</p><p class="intro">${researchHtml}</p><div class="profile-contacts"><div class="profile-meta"><span>${icon('pin')}Beijing, China</span><span title="WeChat: lk__01">${icon('wechat')}<span class="sr-only">WeChat: </span>lk__01</span></div><div class="socials"><a href="mailto:yangdonglin@buaa.edu.cn">${icon('mail')}Email</a><a href="https://github.com/puffyyy">${icon('github')}GitHub</a><a href="https://scholar.google.com/citations?user=spmrMtYAAAAJ&amp;hl=en" aria-label="Google Scholar">${icon('scholar')}Scholar</a><a href="#research">${icon('paper')}Research</a></div></div></div>`;
 const footer = `<footer id="contact"><nav class="dock" aria-label="Explore and connect"><div class="dock-platform" aria-hidden="true"></div><a class="dock-item" href="https://github.com/puffyyy" aria-label="GitHub">${icon('github')}<span>GitHub</span></a><a class="dock-item" href="#research" aria-label="Research papers">${icon('paper')}<span>Papers</span></a><a class="dock-item" href="mailto:yangdonglin@buaa.edu.cn" aria-label="Email Donglin">${icon('mail')}<span>Email</span></a><a class="dock-item" href="#top" aria-label="Back to top">${icon('top')}<span>Back to top</span></a></nav><p class="footer-bottom">© 2026 Donglin Yang</p></footer>`;
 
-export function renderBody(papers, visitorConfig) {
+export function renderBody(papers) {
   return `<body class="homepage"><a class="skip-link" href="#main">Skip to content</a><div class="page" id="top"><main id="main">
 <section class="hero" id="about">${art}${profile}</section>
 <section class="research-section" id="research" aria-label="Research publications">${contributionNote}<div class="papers" id="publications">${completePapers(papers)}</div></section>
 <section class="updates-section" id="updates"><div class="section-heading"><div><p class="eyebrow">ALONG THE WAY</p><h2>News & updates<span class="heading-period">.</span></h2></div></div>${completeNews}</section>
-${awardsSection}${completeEducation}${visitorsSection(visitorConfig)}
+${awardsSection}${completeEducation}
 </main>${footer}</div>${citationDialog}</body>`;
 }

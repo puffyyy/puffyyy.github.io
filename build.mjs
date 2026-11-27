@@ -6,7 +6,7 @@ const papers = JSON.parse(readFileSync(new URL('./publications.json', import.met
 const root = new URL('./dist/', import.meta.url);
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 mkdirSync(root, {recursive: true});
-for (const file of ['styles.css', 'theme.js', 'artwork.js', 'app.js', 'footer.js', 'visitor-map.js']) {
+for (const file of ['styles.css', 'theme.js', 'artwork.js', 'app.js', 'footer.js']) {
   copyFileSync(new URL(`homepage/${file}`, import.meta.url), new URL(file, root));
 }
 
@@ -38,15 +38,9 @@ for (const paper of papers) {
 }
 writeFileSync(new URL('citations.json', root), JSON.stringify(citations, null, 2) + '\n');
 
-const visitorMap = JSON.parse(readFileSync(new URL('./visitor-map.json', import.meta.url), 'utf8'));
-const siteUrl = new URL(visitorMap.siteUrl);
-if (siteUrl.protocol !== 'https:') throw new Error('The visitor map requires an HTTPS site URL.');
-if (visitorMap.scriptUrl) {
-  const widgetUrl = new URL(visitorMap.scriptUrl);
-  if (widgetUrl.origin !== 'https://mapmyvisitors.com' || widgetUrl.pathname !== '/globe.js' || !widgetUrl.searchParams.get('d')) {
-    throw new Error('Use the HTTPS globe.js URL from your MapMyVisitors embed code.');
-  }
-}
+const site = JSON.parse(readFileSync(new URL('./site.json', import.meta.url), 'utf8'));
+const siteUrl = new URL(site.siteUrl);
+if (siteUrl.protocol !== 'https:') throw new Error('The homepage requires an HTTPS site URL.');
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Donglin Yang - Homepage</title>
 <meta name="description" content="Donglin Yang's academic homepage at BUAA. 🤖 Embodied intelligence.">
@@ -54,7 +48,7 @@ const html = `<!doctype html>
 <link rel="canonical" href="${escape(siteUrl.href)}"><meta property="og:url" content="${escape(siteUrl.href)}">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><script src="${assetPath('theme.js')}"></script><link rel="stylesheet" href="${assetPath('styles.css')}"><script src="${assetPath('artwork.js')}" defer></script><script src="${assetPath('app.js')}" defer></script><script src="${assetPath('footer.js')}" defer></script>
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Donglin Yang',jobTitle:'Ph.D. student',affiliation:{'@type':'CollegeOrUniversity',name:'Beihang University'},email:'yangdonglin@buaa.edu.cn',knowsAbout:['Embodied intelligence','Robot learning','World models','UAV navigation','Simulation']})}</script></head>
-${renderBody(papers, visitorMap)}</html>`;
+${renderBody(papers)}</html>`;
 writeFileSync(new URL('index.html',root),html);
 writeFileSync(new URL('sitemap.xml',root), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
