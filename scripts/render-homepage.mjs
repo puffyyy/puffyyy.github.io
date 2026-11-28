@@ -20,8 +20,8 @@ const footer = `<footer id="contact"><nav class="dock" aria-label="Explore and c
 export function renderBody(papers) {
   return `<body class="homepage"><a class="skip-link" href="#main">Skip to content</a><div class="page" id="top"><main id="main">
 <section class="hero" id="about">${art}${profile}</section>
-<section class="research-section" id="research" aria-label="Research publications">${contributionNote}<div class="papers" id="publications">${completePapers(papers)}</div></section>
 <section class="updates-section" id="updates"><div class="section-heading"><div><p class="eyebrow">ALONG THE WAY</p><h2>News & updates<span class="heading-period">.</span></h2></div></div>${completeNews}</section>
+<section class="research-section" id="research" aria-label="Research publications">${contributionNote}<div class="papers" id="publications">${completePapers(papers)}</div></section>
 ${awardsSection}${completeEducation}
 </main>${footer}</div>${citationDialog}</body>`;
 }
