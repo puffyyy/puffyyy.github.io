@@ -14,4 +14,4 @@ Paper cards use responsive WebP thumbnails from `homepage/assets/papers/`. After
 
 Education uses a compact expandable list. The Beihang emblem is from the university’s [official emblem page](https://xcb.buaa.edu.cn/info/1032/1631.htm).
 
-The moon/sun button beside the name switches between light and dark modes. The initial theme follows the system, and manual choices are saved locally; theme initialization runs before the stylesheet to avoid a light flash.
+The moon/sun button beside the name switches between light and dark modes. On each page visit, the initial theme uses the visitor's local browser time: light from 07:00 to 18:59, dark otherwise. Time is sampled once before the stylesheet loads; the theme does not change automatically during the visit. Manual choices apply to the current page visit.

@@ -37,3 +37,4 @@ assert(!/TODO|lorem ipsum|placeholder|codex-preview/i.test(html),'No unfinished 
 console.log(`Verified ${papers.length} publications, citation downloads, local assets, unique IDs, and navigation anchors.`);
 
 await import('./check-homepage.mjs');
+await import('./check-theme.mjs');
