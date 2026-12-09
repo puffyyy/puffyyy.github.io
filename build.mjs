@@ -26,14 +26,15 @@ mkdirSync(new URL('citations/', root), {recursive: true});
 for (const paper of papers) {
   const key = `${paper.authors[0].split(' ').at(-1).toLowerCase()}${paper.year}${paper.id}`;
   const isPreprint = paper.type === 'preprint';
+  const isJournal = paper.type === 'journal';
   const fields = [
     `  title = {{${paper.title}}}`,
     `  author = {${paper.authors.map(bibAuthor).join(' and ')}}`,
-    isPreprint ? `  journal = {arXiv preprint arXiv:${paper.arxiv}}` : `  booktitle = {${paper.booktitle}}`,
+    isPreprint ? `  journal = {arXiv preprint arXiv:${paper.arxiv}}` : isJournal ? `  journal = {${paper.journal}}` : `  booktitle = {${paper.booktitle}}`,
     `  year = {${paper.year}}`,
     `  url = {${paper.paper}}`,
   ];
-  const bib = `@${isPreprint ? 'article' : 'inproceedings'}{${key},\n${fields.join(',\n')}\n}`;
+  const bib = `@${isPreprint || isJournal ? 'article' : 'inproceedings'}{${key},\n${fields.join(',\n')}\n}`;
   citations[paper.id] = {title: paper.title, bib};
   writeFileSync(new URL(`citations/${paper.id}.bib`, root), bib + '\n');
 }
