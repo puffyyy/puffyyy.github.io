@@ -1,7 +1,7 @@
 {
   "panovla": {
     "title": "Learning Panorama-Aware VLA for Mobile Manipulation with Whole-Body Teleoperation",
-    "bib": "@article{yang2026panovla,\n  title = {{Learning Panorama-Aware VLA for Mobile Manipulation with Whole-Body Teleoperation}},\n  author = {Yang, Donglin and Chen, Haoran and Chen, Xingyu and Liu, Lixing and Li, Manyi and Tu, Changhe and Xu, Ke and Ma, Xiaojian and Liu, Si},\n  journal = {IEEE Robotics and Automation Letters},\n  year = {2026},\n  url = {https://arxiv.org/abs/2608.02257}\n}"
+    "bib": "@article{yang2026panovla,\n  author  = {Yang, Donglin and Chen, Haoran and Chen, Xingyu and\n             Liu, Lixing and Li, Manyi and Tu, Changhe and\n             Xu, Ke and Ma, Xiaojian and Liu, Si},\n  title   = {Learning Panorama-Aware {VLA} for Mobile Manipulation\n             with Whole-Body Teleoperation},\n  journal = {IEEE Robotics and Automation Letters},\n  year    = {2026},\n  pages   = {1--8},\n  doi     = {10.1109/LRA.2026.3761656}\n}"
   },
   "genie": {
     "title": "Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation",

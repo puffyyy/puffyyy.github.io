@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, rmSync } from 'node:fs';
 import { renderBody } from './scripts/render-homepage.mjs';
 import { createHash } from 'node:crypto';
 
@@ -21,9 +21,10 @@ function bibAuthor(author) {
   return `${names.pop()}, ${names.join(' ')}`;
 }
 
-const citations = {};
-mkdirSync(new URL('citations/', root), {recursive: true});
-for (const paper of papers) {
+function citationFor(paper) {
+  const source = new URL(`homepage/citations/${paper.id}.bib`, import.meta.url);
+  if (existsSync(source)) return readFileSync(source, 'utf8').trim();
+
   const key = `${paper.authors[0].split(' ').at(-1).toLowerCase()}${paper.year}${paper.id}`;
   const isPreprint = paper.type === 'preprint';
   const isJournal = paper.type === 'journal';
@@ -34,7 +35,13 @@ for (const paper of papers) {
     `  year = {${paper.year}}`,
     `  url = {${paper.paper}}`,
   ];
-  const bib = `@${isPreprint || isJournal ? 'article' : 'inproceedings'}{${key},\n${fields.join(',\n')}\n}`;
+  return `@${isPreprint || isJournal ? 'article' : 'inproceedings'}{${key},\n${fields.join(',\n')}\n}`;
+}
+
+const citations = {};
+mkdirSync(new URL('citations/', root), {recursive: true});
+for (const paper of papers) {
+  const bib = citationFor(paper);
   citations[paper.id] = {title: paper.title, bib};
   writeFileSync(new URL(`citations/${paper.id}.bib`, root), bib + '\n');
 }

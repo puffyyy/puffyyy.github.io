@@ -27,9 +27,13 @@ for (const [, srcset] of html.matchAll(/\bsrcset="([^"]+)"/g)) {
 }
 for(const p of papers) {
   assert(p.authors.includes('Donglin Yang'),`Missing author in ${p.id}`);
-  assert(citations[p.id].bib.includes(`year = {${p.year}}`));
-  assert(citations[p.id].bib.includes(`title = {{${p.title}}}`));
-  assert.equal(readFileSync(new URL(`dist/citations/${p.id}.bib`,root),'utf8').trim(),citations[p.id].bib);
+  const {bib} = citations[p.id];
+  const source = new URL(`homepage/citations/${p.id}.bib`,root);
+  if (existsSync(source)) assert.equal(bib, readFileSync(source,'utf8').trim());
+  assert.equal(bib.match(/^\s*year\s*=\s*\{(\d{4})\}/m)?.[1], String(p.year));
+  const title = bib.match(/^\s*title\s*=\s*\{([\s\S]*?)\},?\s*$/m)?.[1];
+  assert.equal(title?.replace(/[{}]/g,'').replace(/\s+/g,' '), p.title);
+  assert.equal(readFileSync(new URL(`dist/citations/${p.id}.bib`,root),'utf8').trim(),bib);
   for(const field of ['paper','project','code','dataset','video']) if(p[field]) assert.equal(new URL(p[field]).protocol,'https:');
 }
 assert(!/TODO|lorem ipsum|placeholder|codex-preview/i.test(html),'No unfinished page content');
