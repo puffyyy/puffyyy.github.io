@@ -3,6 +3,10 @@
     "title": "Learning Panorama-Aware VLA for Mobile Manipulation with Whole-Body Teleoperation",
     "bib": "@article{yang2026panovla,\n  author  = {Yang, Donglin and Chen, Haoran and Chen, Xingyu and\n             Liu, Lixing and Li, Manyi and Tu, Changhe and\n             Xu, Ke and Ma, Xiaojian and Liu, Si},\n  title   = {Learning Panorama-Aware {VLA} for Mobile Manipulation\n             with Whole-Body Teleoperation},\n  journal = {IEEE Robotics and Automation Letters},\n  year    = {2026},\n  pages   = {1--8},\n  doi     = {10.1109/LRA.2026.3761656}\n}"
   },
+  "uavflow-plus": {
+    "title": "UAV-Flow++: A Unified Suite for Benchmarking and Learning Language-Guided UAV Flight",
+    "bib": "@article{yang2026uavflow-plus,\n  title = {{UAV-Flow++: A Unified Suite for Benchmarking and Learning Language-Guided UAV Flight}},\n  author = {Yang, Donglin and Wang, Xiangyu and Zhong, Yantong and Zheng, Wenhao and Ding, Zihan and Liao, Yue and Li, Hongsheng and Xu, Ke and Liu, Si},\n  journal = {arXiv preprint arXiv:2611.17163},\n  year = {2026},\n  url = {https://arxiv.org/abs/2611.17163}\n}"
+  },
   "genie": {
     "title": "Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation",
     "bib": "@inproceedings{liao2026genie,\n  title = {{Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation}},\n  author = {Liao, Yue and Zhou, Pengfei and Huang, Siyuan and Yang, Donglin and Chen, Shengcong and Jiang, Yuxin and Hu, Yue and Cai, Jingbin and Liu, Si and Luo, Jianlan and Chen, Liliang and Yan, Shuicheng and Yao, Maoqing and Ren, Guanghui},\n  booktitle = {International Conference on Learning Representations},\n  year = {2026},\n  url = {https://arxiv.org/abs/2508.05635}\n}"

@@ -48,6 +48,51 @@
     }
   },
   {
+    "id": "uavflow-plus",
+    "title": "UAV-Flow++: A Unified Suite for Benchmarking and Learning Language-Guided UAV Flight",
+    "authors": [
+      "Donglin Yang",
+      "Xiangyu Wang",
+      "Yantong Zhong",
+      "Wenhao Zheng",
+      "Zihan Ding",
+      "Yue Liao",
+      "Hongsheng Li",
+      "Ke Xu",
+      "Si Liu"
+    ],
+    "equalContribution": [],
+    "year": 2026,
+    "venue": "arXiv 2026",
+    "type": "preprint",
+    "category": "uav",
+    "summary": "A unified real-world dataset and simulation suite support language-guided UAV maneuvers, with FlowVLA combining imitation learning and Tail-Aware GRPO post-training for robust flight execution.",
+    "paper": "https://arxiv.org/abs/2611.17163",
+    "project": null,
+    "code": null,
+    "arxiv": "2611.17163",
+    "sources": [
+      "https://arxiv.org/abs/2611.17163",
+      "https://arxiv.org/html/2611.17163v1"
+    ],
+    "image": {
+      "src": "uavflow-plus.webp",
+      "alt": "UAV-Flow++ overview of real-world demonstrations, simulation tasks, and flight policy learning",
+      "variants": [
+        {
+          "src": "papers/uavflow-plus-480.webp",
+          "width": 480,
+          "height": 178
+        },
+        {
+          "src": "papers/uavflow-plus-960.webp",
+          "width": 960,
+          "height": 356
+        }
+      ]
+    }
+  },
+  {
     "id": "genie",
     "title": "Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation",
     "authors": [
