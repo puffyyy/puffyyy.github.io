@@ -121,8 +121,8 @@
       "Donglin Yang",
       "Yue Liao"
     ],
-    "year": 2026,
-    "venue": "NeurIPS 2026",
+    "year": 2025,
+    "venue": "NeurIPS 2025",
     "type": "conference",
     "category": "uav",
     "summary": "A real-world benchmark and imitation learning framework enable language-conditioned, fine-grained UAV control through expert demonstrations, simulation evaluation, and real flight deployment.",

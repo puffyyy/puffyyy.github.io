@@ -9,7 +9,7 @@
   },
   "uavflow": {
     "title": "UAV-Flow Colosseo: A Real-World Benchmark for Flying-on-a-Word UAV Imitation Learning",
-    "bib": "@inproceedings{wang2026uavflow,\n  title = {{UAV-Flow Colosseo: A Real-World Benchmark for Flying-on-a-Word UAV Imitation Learning}},\n  author = {Wang, Xiangyu and Yang, Donglin and Liao, Yue and Zheng, Wenhao and Wu, Wenjun and Dai, Bin and Li, Hongsheng and Liu, Si},\n  booktitle = {Advances in Neural Information Processing Systems, Datasets and Benchmarks Track},\n  year = {2026},\n  url = {https://arxiv.org/abs/2505.15725}\n}"
+    "bib": "@inproceedings{wang2025uavflow,\n  title = {{UAV-Flow Colosseo: A Real-World Benchmark for Flying-on-a-Word UAV Imitation Learning}},\n  author = {Wang, Xiangyu and Yang, Donglin and Liao, Yue and Zheng, Wenhao and Wu, Wenjun and Dai, Bin and Li, Hongsheng and Liu, Si},\n  booktitle = {Advances in Neural Information Processing Systems, Datasets and Benchmarks Track},\n  year = {2025},\n  url = {https://arxiv.org/abs/2505.15725}\n}"
   },
   "traveluav": {
     "title": "Towards Realistic UAV Vision-Language Navigation: Platform, Benchmark, and Methodology",
